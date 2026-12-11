@@ -21,7 +21,7 @@ Get a critical review of the requested research artifacts. A single complete rev
 
 ## Prerequisites
 
-- This independent-review workflow uses a secondary reviewer through `spawn_agent` and, when needed, `send_input`, subject to the host delegation policy and any user restriction. Do not require a separate magic phrase granting delegation when the requested workflow and applicable instructions already authorize it.
+- This independent-review workflow uses a secondary reviewer through `spawn_agent` and, when needed, `followup_task`, subject to the host delegation policy and any user restriction. Do not require a separate magic phrase granting delegation when the requested workflow and applicable instructions already authorize it.
 - If delegation is unavailable or not allowed, report `REVIEW_UNAVAILABLE` /
   `BLOCKED` for the independent review. Continue any authorized artifact preparation or clearly labeled executor feedback that remains useful; do not impersonate an independent reviewer. Follow `../shared-references/reviewer-routing.md` for supported routes and actual tool arguments.
 
@@ -62,10 +62,10 @@ spawn_agent:
 ```
 
 ### Step 3: Focused Follow-Up (only when needed)
-Use `send_input` with the returned agent id to continue the conversation:
+Use `followup_task` with the returned agent id to continue the conversation:
 
 ```text
-send_input:
+followup_task:
   target: [saved reviewer id from Step 2]
   message: |
     Please continue the review using the revised materials below.
@@ -110,7 +110,7 @@ always wins. See
 
 ### Step 6: Review Tracing
 
-Save a trace for every `spawn_agent`, `send_input`, or `oracle-pro` review call following `../shared-references/review-tracing.md`. Record the reviewer route, saved agent id, prompt summary, raw response path, decisions, and action items. This preserves the Claude mainline Review Tracing semantics while using Codex-native reviewer calls.
+Save a trace for every `spawn_agent`, `followup_task`, or `oracle-pro` review call following `../shared-references/review-tracing.md`. Record the reviewer route, saved agent id, prompt summary, raw response path, decisions, and action items. This preserves the Claude mainline Review Tracing semantics while using Codex-native reviewer calls.
 
 ## Key Rules
 

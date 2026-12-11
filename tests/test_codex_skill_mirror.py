@@ -28,14 +28,14 @@ def has_spawn_agent_block(text: str) -> bool:
     return re.search(r"(?m)^\s*spawn_agent:", text) is not None
 
 
-def has_send_input_block(text: str) -> bool:
-    return re.search(r"(?m)^\s*send_input:", text) is not None
+def has_continuation_block(text: str) -> bool:
+    return re.search(r"(?m)^\s*(?:send_input|followup_task):", text) is not None
 
 
 def test_codex_skill_set_matches_mainline() -> None:
     main_names = skill_names(MAIN_SKILLS)
     codex_names = skill_names(CODEX_SKILLS)
-    assert len(main_names) == 81
+    assert len(main_names) == 82
     assert main_names == codex_names
 
 
@@ -133,7 +133,7 @@ def test_codex_reviewer_contract_partition() -> None:
     for name in codex_names:
         text = read(CODEX_SKILLS / name / "SKILL.md")
         spawn = has_spawn_agent_block(text)
-        send = has_send_input_block(text)
+        send = has_continuation_block(text)
         if spawn and send:
             multi_round.add(name)
         elif spawn:
@@ -150,14 +150,14 @@ def test_codex_reviewer_contract_partition() -> None:
     for name in multi_round:
         text = read(CODEX_SKILLS / name / "SKILL.md")
         assert has_spawn_agent_block(text)
-        assert has_send_input_block(text)
+        assert has_continuation_block(text)
         assert re.search(r"(?m)^\s*(target|id|agent_id):\s*\[saved", text) is not None
         assert "saved" in text or "same reviewer" in text or "same agent" in text
 
     for name in non_reviewer:
         text = read(CODEX_SKILLS / name / "SKILL.md")
         assert not has_spawn_agent_block(text)
-        assert not has_send_input_block(text)
+        assert not has_continuation_block(text)
 
 
 def test_codex_review_assurance_is_explicit_and_honest() -> None:
@@ -516,7 +516,8 @@ def test_codex_skill_instructions_use_codex_paths() -> None:
     assert ".agents/skills/paper-writing" in paper_writing
     assert "~/.claude/skills/paper-writing/SKILL.md" not in paper_writing
     assert "~/.claude/settings.json" not in paper_writing
-    assert 'python3 "$FIGURE_RENDERER"' in figure_spec
+    assert '"$PYTHON_CMD" "$FIGURE_RENDERER"' in figure_spec
+    assert "command -v python3" in figure_spec and "command -v python " in figure_spec
     assert '[ -n "$FIGURE_RENDERER" ] ||' in figure_spec
     assert "figure_renderer.py not found" in figure_spec
     assert "Codex-compatible event logger" in meta_optimize

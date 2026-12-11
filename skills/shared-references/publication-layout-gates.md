@@ -2,6 +2,34 @@
 
 Use this reference whenever planning, producing, or integrating a publication figure or table. It is the canonical source for width, caption, highlighting, compression, and visual-validation rules. Tables are first-class publication artifacts; they are not figures.
 
+## Figure typography in this fork
+
+For newly created or modified paper figures, this fork's default is **Comic Sans MS**
+for ordinary text labels, legends, and subfigure text. Explicit user or
+venue requirements take precedence. This figure preference does not change
+manuscript prose or table fonts, and does not authorize redrawing figures the
+user asked to preserve.
+
+Mathematical variables, dimensions, and equations must be typeset by real
+**LaTeX or MathJax**. Do not present Unicode formulas, HTML superscripts/subscripts,
+Matplotlib MathText, or image-model-painted equations as equivalent rendering.
+Keep ordinary prose in the selected text font and mathematics in a proper TeX
+math font; do not force mathematical symbols into Comic Sans.
+
+- In Draw.io, set `math="1"`, use `\(...\)` or `\[...\]` for mathematics, and
+  set `fontFamily=Comic Sans MS` for ordinary text.
+- For plots, use a verified TeX-backed export such as Matplotlib PGF with
+  XeLaTeX/fontspec. Reuse an available TeX installation and add its binary
+  directory only to the current process when needed.
+- A plain SVG text renderer or an image generator does not typeset LaTeX merely
+  because its input contains formula syntax. Route mathematical labels through
+  a real renderer, or use an available diagram backend that supports it.
+- Keep editable sources and the corresponding export. Verify the actual font
+  and formula rendering in the exported artifact, including clipping and
+  substitution. A font-family string or a successful source audit is not proof.
+  If the required font or renderer is unavailable, report that limitation and
+  retain the editable source instead of silently substituting a different style.
+
 ## Ownership
 
 - `paper-plan` records the intended layout contract.

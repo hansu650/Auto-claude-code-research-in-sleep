@@ -48,7 +48,8 @@ for the requested semantic label:
 
 The handoff must include the semantic label, a locally grounded content brief, width
 class, required preserved details, caption budget, and expected editable/rendered output
-paths. A backend owns generation only. After it returns, resume this skill and run the
+paths. Include the selected ordinary-text font and genuine LaTeX / MathJax requirement.
+A backend owns generation only. After it returns, resume this skill and run the
 mandatory standalone artifact gate on the returned or manually supplied artifact. Backend
 success alone is never completion.
 
@@ -102,39 +103,75 @@ Identify:
 
 ### Step 2: Set Up Plotting Environment
 
+Apply the figure typography policy in `publication-layout-gates.md`. For the
+Comic Sans MS + real LaTeX default, use the existing TeX installation with PGF
+and XeLaTeX; this changes only figure rendering, not the manuscript's compiler.
+Keep the plotting environment task-specific and import this style before pyplot.
+The existing TeX installation needs `fontspec`, `amsmath`, `amssymb`, `pgf`, and
+Matplotlib's `underscore` dependency; install missing packages in that distribution.
+If a different style is explicitly required, adjust both the font declaration and
+the TeX preamble together. Inspect the exported PDF, not just an interactive preview.
+
 Create a shared style configuration script:
 
 ```python
-# paper_plot_style.py — shared across all figure scripts
-import matplotlib.pyplot as plt
+# paper_plot_style.py — import before pyplot in every figure script
+from pathlib import Path
+import shutil
 import matplotlib
+
+matplotlib.use("pgf")
+from matplotlib import font_manager
+import matplotlib.pyplot as plt
+
+FONT_SIZE, DPI, FORMAT = 10, 300, "pdf"
+FIG_DIR = Path("figures")
+FIGURE_FONT = "Comic Sans MS"
+if not shutil.which("xelatex"):
+    raise RuntimeError("Add the existing XeLaTeX binary directory to this process PATH.")
+font_manager.findfont(
+    font_manager.FontProperties(family=FIGURE_FONT), fallback_to_default=False
+)
 matplotlib.rcParams.update({
-    'font.size': FONT_SIZE,
-    'font.family': 'serif',
-    'font.serif': ['Times New Roman', 'Times', 'DejaVu Serif'],
-    'axes.labelsize': FONT_SIZE,
-    'axes.titlesize': FONT_SIZE + 1,
-    'xtick.labelsize': FONT_SIZE - 1,
-    'ytick.labelsize': FONT_SIZE - 1,
-    'legend.fontsize': FONT_SIZE - 1,
-    'figure.dpi': DPI,
-    'savefig.dpi': DPI,
-    'savefig.bbox': 'tight',
-    'savefig.pad_inches': 0.05,
-    'axes.grid': False,
-    'axes.spines.top': False,
-    'axes.spines.right': False,
-    'text.usetex': False,  # set True if LaTeX is available
-    'mathtext.fontset': 'stix',
+    "font.size": FONT_SIZE,
+    "font.family": "sans-serif",
+    "font.sans-serif": [FIGURE_FONT],
+    "axes.labelsize": FONT_SIZE,
+    "axes.titlesize": FONT_SIZE + 1,
+    "xtick.labelsize": FONT_SIZE - 1,
+    "ytick.labelsize": FONT_SIZE - 1,
+    "legend.fontsize": FONT_SIZE - 1,
+    "figure.dpi": DPI,
+    "savefig.dpi": DPI,
+    "savefig.bbox": "tight",
+    "savefig.pad_inches": 0.05,
+    "axes.grid": False,
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "text.usetex": True,
+    "pgf.texsystem": "xelatex",
+    "pgf.rcfonts": False,
+    "pgf.preamble": "\n".join([
+        r"\usepackage{fontspec}",
+        r"\setmainfont{Comic Sans MS}",
+        r"\setsansfont{Comic Sans MS}",
+        r"\usepackage{amsmath,amssymb}",
+    ]),
 })
 
-# Color palette
-COLORS = plt.cm.tab10.colors  # or Set2, or colorblind-safe
+# Ordinary text uses Comic Sans MS; math uses genuine TeX math fonts.
+COLORS = plt.cm.tab10.colors
 
 def save_fig(fig, name, fmt=FORMAT):
-    """Save figure to FIG_DIR with consistent naming."""
-    fig.savefig(f'{FIG_DIR}/{name}.{fmt}')
-    print(f'Saved: {FIG_DIR}/{name}.{fmt}')
+    """Export with the same TeX backend used for measurement and layout."""
+    if fmt not in {"pdf", "pgf"}:
+        raise ValueError("Export the TeX-backed PDF first, then render a raster copy if needed.")
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
+    output = FIG_DIR / f"{name}.{fmt}"
+    fig.savefig(output, backend="pgf")
+    if fmt == "pdf":
+        fig.savefig(FIG_DIR / f"{name}.pgf", backend="pgf")
+    print(f"Saved: {output}")
 ```
 
 ### Step 3: Auto-Select Figure Type
@@ -305,7 +342,7 @@ those two as binding, not overridable):**
 - [ ] Width matches the declared class: `\columnwidth` for single-column or `\textwidth` for double-column output
 - [ ] PDF output is vector (not rasterized text)
 - [ ] No matplotlib default title (remove `plt.title` for publications)
-- [ ] Serif font matches paper body text (Times / Computer Modern)
+- [ ] Ordinary figure text uses the selected font (Comic Sans MS by default in this fork); mathematical labels are rendered by LaTeX / MathJax, with no silent fallback
 - [ ] Colorblind-accessible (if using colorblind palette)
 
 ## Output

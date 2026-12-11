@@ -90,14 +90,15 @@ The skill includes conference templates in `templates/`. Select based on TARGET_
 **NeurIPS:**
 ```latex
 \documentclass{article}
-\usepackage[preprint]{neurips_2025}
-% \usepackage[final]{neurips_2025}  % Camera-ready
+\usepackage{neurips_2026}
+% \usepackage[main,final]{neurips_2026}  % Camera-ready main track
 ```
 
 **ICML:**
 ```latex
-\documentclass[accepted]{icml2025}
-% Use [accepted] for camera-ready
+\documentclass{article}
+\usepackage{icml2026}
+% \usepackage[accepted]{icml2026}  % Camera-ready
 ```
 
 **IEEE Journal** (Transactions, Letters):
@@ -121,7 +122,7 @@ Generate this file structure:
 ```
 paper/
 ├── main.tex                    # master file (includes sections)
-├── iclr2026_conference.sty     # or neurips_2025.sty / icml2025.sty / IEEEtran.cls + IEEEtran.bst
+├── iclr2026_conference.sty     # or neurips_2026.sty / icml2026.sty / IEEEtran.cls + IEEEtran.bst
 ├── math_commands.tex           # shared math macros
 ├── references.bib              # bibliography (filtered — only cited entries)
 ├── sections/

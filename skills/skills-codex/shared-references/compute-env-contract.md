@@ -19,7 +19,7 @@ run dies at `import flash_attn`, 8 GPUs idle until morning.
 
 ## Local environment and authorization
 
-Apply the user's machine and task isolation preferences before choosing a provider or copying commands below. Discover the project's requirements and available environment manager first. Use a task-specific environment when the user's policy requires one; do not infer permission to modify a shared base environment or system PATH from an installation example. Keep machine-specific paths and package-manager preferences in the user's own configuration.
+Apply the user's machine and task isolation preferences before choosing a provider or copying commands below. On this Windows host, each independent Python task or PR gets a new task-specific Anaconda/Conda environment, preferably on D:. Discover the installed Anaconda path and project requirements first; do not install dependencies into base, use system Python or deprecated Miniforge, or change PATH without need.
 
 The spec hash permits reuse only inside the same task/environment boundary. Matching dependencies do not authorize reuse across independent tasks. Provider choice, configuration files and resource availability do not by themselves authorize paid compute or instance destruction; reuse explicit session authorization within its stated scope and limits.
 

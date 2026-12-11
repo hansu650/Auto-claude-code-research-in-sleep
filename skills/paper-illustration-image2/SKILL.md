@@ -65,6 +65,17 @@ and a **local Codex app-server MCP bridge** as the raster renderer.
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
+## Figure typography and mathematical labels
+
+Follow [publication-layout-gates.md](../shared-references/publication-layout-gates.md):
+ordinary figure text defaults to Comic Sans MS in this fork, and mathematical
+variables, dimensions, and equations require genuine LaTeX / MathJax rendering.
+An image-generation prompt cannot guarantee a font or typeset formula. Generate
+the visual components, then add final editable text and rendered math through an
+available vector / TeX / MathJax workflow when labels are needed. Keep the editable
+assembly source and verify its export; do not call painted lookalike formulas
+LaTeX. Respect explicit user/venue styles and existing figures marked for preservation.
+
 ## Constants
 
 - **RENDERER = `codex-image2`** — Native image generation bridge exposed through local Codex app-server
@@ -116,7 +127,7 @@ and a **local Codex app-server MCP bridge** as the raster renderer.
 
 ### Visual Standards
 - **Clean white background** — No decorative patterns or gradients unless extremely subtle
-- **Sans-serif fonts** — Arial, Helvetica, or similarly clean paper-friendly typography
+- **Ordinary labels** — Comic Sans MS by default in this fork; mathematical labels must be genuinely rendered with LaTeX / MathJax
 - **Subtle color palette** — Use 3-5 coordinated colors, not rainbow colors
 - **Print-friendly** — Must remain understandable in grayscale
 - **Professional borders** — Thin to medium, clean, and consistent

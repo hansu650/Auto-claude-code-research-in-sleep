@@ -24,6 +24,19 @@ Generate publication-quality **architecture diagrams**, **workflow pipelines**, 
 - Natural/qualitative illustrations — use `/paper-illustration`
 - Quick state-machine / flowchart — use `/mermaid-diagram` (lighter syntax)
 
+## Figure typography and renderer limits
+
+Read the figure typography policy in
+[`publication-layout-gates.md`](../shared-references/publication-layout-gates.md).
+Set `style.font_family` to `Comic Sans MS` for ordinary labels unless the
+current user or venue specifies another font. Verify it in the rendered export.
+
+The bundled renderer emits ordinary SVG text; it does not run LaTeX or MathJax.
+For mathematical variables, dimensions, or equations, use `drawio-paper-diagram`
+with MathJax, a genuine TeX backend, or a verified vector math overlay while
+preserving the editable source. Do not put raw TeX or Unicode formulas into a
+plain SVG label and claim that the math requirement passed.
+
 ## Core Properties
 
 - **Deterministic**: identical FigureSpec JSON always produces identical SVG output (for a fixed renderer version + fonts)
@@ -108,6 +121,7 @@ Start from a template based on the diagram type:
 ```json
 {
   "canvas": {"width": 900, "height": 520},
+  "style": {"font_family": "Comic Sans MS"},
   "nodes": [
     {"id": "layer1_label", "label": "Layer 1", "x": 450, "y": 60, ...},
     {"id": "node_a", "label": "A", "x": 180, "y": 120, ...},
@@ -124,6 +138,7 @@ Start from a template based on the diagram type:
 ```json
 {
   "canvas": {"width": 900, "height": 300},
+  "style": {"font_family": "Comic Sans MS"},
   "nodes": [
     {"id": "step1", "label": "Step 1", "x": 100, "y": 150, "shape": "rounded"},
     {"id": "step2", "label": "Step 2", "x": 280, "y": 150, "shape": "rounded"}

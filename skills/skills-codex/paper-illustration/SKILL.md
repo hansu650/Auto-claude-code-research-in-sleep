@@ -61,6 +61,17 @@ Generate publication-quality illustrations using a **multi-stage workflow** with
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
+## Figure typography and mathematical labels
+
+Follow [publication-layout-gates.md](../shared-references/publication-layout-gates.md):
+ordinary figure text defaults to Comic Sans MS in this fork, and mathematical
+variables, dimensions, and equations require genuine LaTeX / MathJax rendering.
+An image-generation prompt cannot guarantee a font or typeset formula. Generate
+the visual components, then add final editable text and rendered math through an
+available vector / TeX / MathJax workflow when labels are needed. Keep the editable
+assembly source and verify its export; do not call painted lookalike formulas
+LaTeX. Respect explicit user/venue styles and existing figures marked for preservation.
+
 ## Constants
 
 - **IMAGE_MODEL = `gemini-3-pro-image-preview`** — Paperbanana (Nano Banana Pro) for image rendering
@@ -76,7 +87,7 @@ Generate publication-quality illustrations using a **multi-stage workflow** with
 
 ### Visual Standards
 - **Clean white background** — No decorative patterns or gradients (unless subtle)
-- **Sans-serif fonts** — Arial, Helvetica, or Computer Modern; minimum 14pt
+- **Ordinary labels** — Comic Sans MS by default in this fork; minimum 14pt, checked at final size. Typeset mathematics separately with real LaTeX / MathJax.
 - **Subtle color palette** — Not rainbow colors; use 3-5 coordinated colors
 - **Print-friendly** — Must be readable in grayscale (many reviewers print papers)
 - **Professional borders** — Thin (2-3px), solid colors, not flashy
@@ -238,7 +249,7 @@ VERIFY: Each arrow must point to the CORRECT target!
   - Encoders: Blue (#2563EB)
   - Fusion modules: Purple (#7C3AED)
   - Outputs: Orange (#EA580C)
-- Font: Sans-serif (Arial/Helvetica), minimum 14pt, bold for labels
+- Font: Comic Sans MS for ordinary text, minimum 14pt, bold for labels; add genuine LaTeX / MathJax math during final assembly
 - Background: Clean white, no patterns
 - Blocks: Rounded rectangles (8-12px radius), subtle gradient fill, colored border (2-3px)
 - Subtle shadows for depth effect
